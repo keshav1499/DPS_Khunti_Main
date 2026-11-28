@@ -131,7 +131,7 @@ function Contact() {
                     <div className="p-8 bg-white shadow-xl rounded-3xl hover:shadow-2xl transition duration-300 transform hover:scale-105 text-center">
                         <LocationOn className="text-5xl text-green-500 mb-6 mx-auto" />
                         <h3 className="text-2xl font-semibold mb-4 text-green-800">Visit Us</h3>
-                        <p className="text-gray-600">Near BJP Office, Khunti, Ranchi, Jharkhand 835210</p>
+                        <p className="text-gray-600">Erenda, Ranchi, Khunti Main Road, DPS More, Khunti, Jharkhand 835210</p>
                     </div>
                 </div>
             </div>

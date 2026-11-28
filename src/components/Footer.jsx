@@ -22,9 +22,9 @@ function Footer() {
               <h6 className="text-uppercase fw-bold mb-4">Delhi Public School</h6>
               <p>
                 Address: <br />
-                Near BJP Office, <br />
-                Khunti-Ranchi Road, <br />
-                835210.
+                Erenda, Ranchi, Khunti Main Road, <br />
+                DPS More, Khunti, <br />
+                Jharkhand - 835210.
               </p>
             </div>
             <div className="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
