@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
     AccessTime,
     LocationOn,
-    GetApp,
     Directions,
     MyLocation,
     OpenInNew,
@@ -184,18 +183,14 @@ function Contact() {
             <div className="bg-green-50 py-20 px-6">
                 <div className="container mx-auto">
                     <h2 className="text-5xl font-extrabold text-center mb-16 text-green-900 bg-clip-text text-transparent bg-gradient-to-r from-green-500 to-teal-400">Admission Information</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-                        <div className="p-8 bg-white shadow-xl rounded-3xl hover:shadow-2xl transition duration-300 transform hover:scale-105">
-                            <h3 className="text-2xl font-semibold mb-4 text-green-800">Admission Process</h3>
-                            <p className="text-gray-600 mb-6">Admission forms are available for download. Submit the completed form along with required documents at the school office.</p>
-                            <a href="https://i.pinimg.com/474x/88/6c/72/886c729c5e6310e29e269031d73a5625.jpg" target="_blank" rel="noreferrer" className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-green-500 to-teal-400 text-white rounded-full hover:from-green-600 hover:to-teal-500 transition duration-300 transform hover:scale-105">
-                                <GetApp className="mr-2" />
-                                Download Admission Form
-                            </a>
-                        </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl mx-auto">
                         <div className="p-8 bg-white shadow-xl rounded-3xl hover:shadow-2xl transition duration-300 transform hover:scale-105">
                             <h3 className="text-2xl font-semibold mb-4 text-green-800">Contact for Admission</h3>
-                            <p className="text-gray-600">Ph: +91 7366911127 <br /> Ph: +91 8603200456</p>
+                            <p className="text-gray-600">
+                                Ph: +91 7366911127 <br />
+                                Ph: +91 8603200456 <br />
+                                Ph: +91 79035 52774
+                            </p>
                         </div>
                         <div className="p-8 bg-white shadow-xl rounded-3xl hover:shadow-2xl transition duration-300 transform hover:scale-105">
                             <h3 className="text-2xl font-semibold mb-4 text-green-800">Important Dates</h3>
