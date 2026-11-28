@@ -44,7 +44,7 @@ src/
 1. **Clone the repo**
 
    ```bash
-   git clone https://github.com/yourusername/dpskhunti.git
+   git clone https://github.com/keshav1499/dpskhunti.git
    cd dpskhunti
    ```
 
