@@ -1,7 +1,52 @@
-import React from 'react';
-import { AccessTime, LocationOn, GetApp } from '@mui/icons-material';
+import React, { useState } from 'react';
+import {
+    AccessTime,
+    LocationOn,
+    GetApp,
+    Directions,
+    MyLocation,
+    OpenInNew,
+    Map,
+    Satellite,
+    ContentCopy,
+    Check,
+    Add,
+    Remove
+} from '@mui/icons-material';
+
+const CAMPUS_COORDS = {
+    lat: 23.097056,
+    lng: 85.277222,
+    dms: `23°05'49.4"N 85°16'38.0"E`,
+};
 
 function Contact() {
+    const [mapType, setMapType] = useState('m');
+    const [zoom, setZoom] = useState(16);
+    const [mapKey, setMapKey] = useState(0);
+    const [copied, setCopied] = useState(false);
+
+    const mapEmbedUrl = `https://maps.google.com/maps?q=${CAMPUS_COORDS.lat},${CAMPUS_COORDS.lng}&t=${mapType}&z=${zoom}&ie=UTF8&iwloc=&output=embed`;
+    const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${CAMPUS_COORDS.lat},${CAMPUS_COORDS.lng}`;
+    const openMapsUrl = `https://www.google.com/maps/search/?api=1&query=${CAMPUS_COORDS.lat},${CAMPUS_COORDS.lng}`;
+
+    const handleZoomChange = (nextZoom) => {
+        setZoom(Math.min(20, Math.max(10, nextZoom)));
+    };
+
+    const handleRecenter = () => {
+        setZoom(16);
+        setMapKey((prev) => prev + 1);
+    };
+
+    const handleCopyCoords = () => {
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(CAMPUS_COORDS.dms).then(() => {
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2000);
+            }).catch(() => {});
+        }
+    };
     return (
         <div className="bg-gradient-to-b from-green-50 to-white min-h-screen">
             <div className='relative h-[200vh] bg-cover bg-center' style={{ backgroundImage: "url('https://res.cloudinary.com/dmfbnkb1q/image/upload/v1745056358/IMG-20250418-WA0008_glkcuz.jpg')" }}>
@@ -166,16 +211,158 @@ function Contact() {
             </div>
 
             <div className="container mx-auto py-20 px-6">
-                <h2 className="text-5xl font-extrabold text-center mb-16 text-green-900 bg-clip-text text-transparent bg-gradient-to-r from-green-500 to-teal-400">Find Us On The Map</h2>
-                <div className="rounded-3xl overflow-hidden shadow-2xl transform hover:scale-105 transition duration-300">
-                    <iframe
-                        title="Google Maps"
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3653.725234901921!2d85.27583837525541!3d23.687124378717754!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x398b5b6b1c3d7e51%3A0x998181f1546b16c6!2sBJP%20Office%2C%20Khunti!5e0!3m2!1sen!2sin!4v1713522014699!5m2!1sen!2sin"
-                        frameBorder="0"
-                        className="w-full h-[500px] border-0"
-                        allowFullScreen
-                        loading="lazy"
-                    ></iframe>
+                <h2 className="text-5xl font-extrabold text-center mb-6 text-green-900 bg-clip-text text-transparent bg-gradient-to-r from-green-500 to-teal-400">Find Us On The Map</h2>
+                <p className="text-center text-gray-600 max-w-2xl mx-auto mb-10">
+                    Erenda, Ranchi, Khunti Main Road, DPS More, Khunti, Jharkhand 835210
+                </p>
+
+                <div className="bg-white rounded-3xl overflow-hidden shadow-2xl border border-green-100">
+                    <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 bg-gradient-to-r from-green-800 to-teal-700 text-white">
+                        <div className="flex items-center gap-3">
+                            <LocationOn className="text-green-300" />
+                            <div>
+                                <div className="font-bold text-base sm:text-lg">Delhi Public School, Khunti</div>
+                                <div className="flex items-center gap-2 text-xs sm:text-sm text-green-100">
+                                    <span>{CAMPUS_COORDS.dms}</span>
+                                    <button
+                                        type="button"
+                                        onClick={handleCopyCoords}
+                                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 transition text-xs cursor-pointer"
+                                        title="Copy coordinates"
+                                    >
+                                        {copied ? <Check fontSize="inherit" /> : <ContentCopy fontSize="inherit" />}
+                                        <span>{copied ? 'Copied' : 'Copy'}</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2">
+                            <div className="inline-flex rounded-lg bg-white/15 p-1">
+                                <button
+                                    type="button"
+                                    onClick={() => setMapType('m')}
+                                    className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition ${
+                                        mapType === 'm' ? 'bg-white text-green-900 shadow' : 'text-white hover:bg-white/10'
+                                    }`}
+                                >
+                                    <Map fontSize="small" />
+                                    <span>Map</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setMapType('h')}
+                                    className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition ${
+                                        mapType === 'h' ? 'bg-white text-green-900 shadow' : 'text-white hover:bg-white/10'
+                                    }`}
+                                >
+                                    <Satellite fontSize="small" />
+                                    <span>Satellite</span>
+                                </button>
+                            </div>
+
+                            <div className="inline-flex items-center rounded-lg bg-white/15 p-1">
+                                <button
+                                    type="button"
+                                    onClick={() => handleZoomChange(zoom - 1)}
+                                    disabled={zoom <= 10}
+                                    className="p-1.5 rounded-md text-white hover:bg-white/15 disabled:opacity-40 transition"
+                                    title="Zoom out"
+                                    aria-label="Zoom out"
+                                >
+                                    <Remove fontSize="small" />
+                                </button>
+                                <span className="px-2 text-xs font-semibold select-none">Zoom {zoom}x</span>
+                                <button
+                                    type="button"
+                                    onClick={() => handleZoomChange(zoom + 1)}
+                                    disabled={zoom >= 20}
+                                    className="p-1.5 rounded-md text-white hover:bg-white/15 disabled:opacity-40 transition"
+                                    title="Zoom in"
+                                    aria-label="Zoom in"
+                                >
+                                    <Add fontSize="small" />
+                                </button>
+                            </div>
+
+                            <button
+                                type="button"
+                                onClick={handleRecenter}
+                                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-medium transition"
+                                title="Recenter map on DPS Khunti"
+                            >
+                                <MyLocation fontSize="small" />
+                                <span>Recenter</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div className="relative">
+                        <iframe
+                            key={mapKey}
+                            title="Delhi Public School Khunti - Google Maps"
+                            src={mapEmbedUrl}
+                            frameBorder="0"
+                            className="w-full h-[460px] sm:h-[520px] border-0"
+                            allowFullScreen
+                            loading="lazy"
+                            referrerPolicy="no-referrer-when-downgrade"
+                        ></iframe>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 bg-green-50 border-t border-green-100">
+                        <div className="flex flex-wrap items-center gap-2 text-sm text-gray-700">
+                            <span className="font-medium text-green-900">Quick View:</span>
+                            <button
+                                type="button"
+                                onClick={() => setZoom(17)}
+                                className={`px-3 py-1 rounded-full text-xs font-semibold transition ${
+                                    zoom === 17 ? 'bg-green-600 text-white' : 'bg-white text-green-800 border border-green-200 hover:bg-green-100'
+                                }`}
+                            >
+                                Campus
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setZoom(15)}
+                                className={`px-3 py-1 rounded-full text-xs font-semibold transition ${
+                                    zoom === 15 ? 'bg-green-600 text-white' : 'bg-white text-green-800 border border-green-200 hover:bg-green-100'
+                                }`}
+                            >
+                                DPS More Area
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setZoom(12)}
+                                className={`px-3 py-1 rounded-full text-xs font-semibold transition ${
+                                    zoom === 12 ? 'bg-green-600 text-white' : 'bg-white text-green-800 border border-green-200 hover:bg-green-100'
+                                }`}
+                            >
+                                Ranchi-Khunti Route
+                            </button>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-3">
+                            <a
+                                href={openMapsUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-green-600 text-green-700 hover:bg-green-600 hover:text-white text-sm font-semibold transition"
+                            >
+                                <OpenInNew fontSize="small" />
+                                <span>Open in Google Maps</span>
+                            </a>
+                            <a
+                                href={directionsUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-gradient-to-r from-green-500 to-teal-400 text-white hover:from-green-600 hover:to-teal-500 shadow-md text-sm font-semibold transition"
+                            >
+                                <Directions fontSize="small" />
+                                <span>Get Directions</span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
