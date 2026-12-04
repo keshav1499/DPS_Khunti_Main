@@ -1,5 +1,5 @@
 import './App.css';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { KeyboardArrowUp } from '@mui/icons-material';
 
@@ -15,7 +15,8 @@ import About from './components/Faculty';
 import Moto from './components/Moto';
 import Campus from './components/Campus';
 import College from './components/About';
-import Contact from './components/Contact';
+import FindUs from './components/FindUs';
+import Recruitment from './components/Recruitment';
 import Timer from './components/Timer';
 import Events from './components/Events';
 import Curriculum from './components/Curriculum';
@@ -49,7 +50,7 @@ function App() {
                 <Coursoul />
                 <Marquee text={`"Welcome to Delhi Public School, where we nurture young minds for a brighter future."`} />
                 <Timer />
-                <Marquee text={<span><a href="/contact" className="text-white underline">Click Here to apply for primary teacher position(women only)</a></span>} />
+                <Marquee text={<span><Link to="/recruitment" className="text-white underline">Click Here to apply for primary teacher position(women only)</Link></span>} />
                 <Main2 />
                 <Checkout />
                 <Main1 />
@@ -154,16 +155,31 @@ function App() {
 
           <Route
             exact
-            path='/contact'
+            path='/find-us'
             element={
               <>
-                <Contact />
+                <FindUs />
                 <Main2 />
                 <Checkout />
                 <Main3 />
               </>
             }
           />
+
+          <Route
+            exact
+            path='/recruitment'
+            element={
+              <>
+                <Recruitment />
+                <Main2 />
+                <Checkout />
+                <Main3 />
+              </>
+            }
+          />
+
+          <Route path='/contact' element={<Navigate to="/find-us" replace />} />
 
           <Route path='*' element={<Navigate to="/" />} />
         </Routes>

@@ -74,14 +74,15 @@ function Navbar() {
                 <Link to="/campus" className="nav-item me-3">
                   <a className="nav-link" href="#">GLIMPSE</a>
                 </Link>
+                <Link to="/recruitment" className="nav-item me-3">
+                  <a className="nav-link" href="#">RECRUITMENT</a>
+                </Link>
                 
            
                 <li className="nav-item  me-3">
-                  <button className='btn  shadow btn-primary'>
-                    <Link to="/contact" className="text-light text-decoration-none">
-                      <span>Addmission & Contact</span>
-                    </Link>
-                  </button>
+                  <Link to="/find-us" className="btn shadow btn-primary text-light text-decoration-none">
+                    <span>Find Us</span>
+                  </Link>
                 </li>
 
               </ul>
@@ -133,19 +134,22 @@ function Navbar() {
               MISSION & MOTO
             </a>
           </Link>
-          <Link to="/campus">
+          <Link to="/campus" onClick={toggleMenu}>
             <a href="#" className="text-white">
               GLIMPSE
+            </a>
+          </Link>
+          <Link to="/recruitment" onClick={toggleMenu}>
+            <a href="#" className="text-white">
+              RECRUITMENT
             </a>
           </Link>
         
         
           <li>
-            <button className="btn bg-green-500 text-white">
-              <Link to="/contact" className="text-white">
-                <span>CONTACT US</span>
-              </Link>
-            </button>
+            <Link to="/find-us" onClick={toggleMenu} className="btn bg-green-500 text-white">
+              <span>FIND US</span>
+            </Link>
           </li>
         </ul>
       </div>
